@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --compass-deep: #075B9E;
+    --compass-primary: #168BCE;
+    --compass-aqua: #50DDE0;
+    --compass-sky: #B7F3F5;
+    --compass-white: #F7FCFF;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #F7FCFF 0%, #E7F7FB 45%, #D9F2FA 100%);
+    color: #0B253C;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background: linear-gradient(145deg, #061320 0%, #092138 52%, #071A2E 100%);
+    color: #ECF7FF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Glassmorphic architectural surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 32px -10px rgba(7, 91, 158, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.dark .glass-panel {
+  background: rgba(11, 34, 58, 0.68);
+  border: 1px solid rgba(183, 243, 245, 0.16);
+  box-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(183, 243, 245, 0.08);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 20px -8px rgba(7, 91, 158, 0.09);
+}
+
+html.dark .glass-surface {
+  background: rgba(14, 42, 70, 0.56);
+  border: 1px solid rgba(183, 243, 245, 0.12);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.36);
+}
+
+.glass-input {
+  background: rgba(247, 252, 255, 0.85);
+  border: 1px solid rgba(22, 139, 206, 0.2);
+}
+
+html.dark .glass-input {
+  background: rgba(7, 25, 44, 0.78);
+  border: 1px solid rgba(80, 221, 224, 0.2);
+}
+
+.compass-gradient-btn {
+  background: linear-gradient(135deg, #075B9E 0%, #168BCE 55%, #2ABBD4 100%);
+  color: #F7FCFF;
+  box-shadow: 0 8px 20px -6px rgba(22, 139, 206, 0.45);
+}
+
+.compass-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.compass-gradient-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 139, 206, 0.25);
+  border-radius: 999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(80, 221, 224, 0.25);
+}
+
+/* Subtle highlight.js token colors */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+  color: #E6F4FE;
+}
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #50DDE0; font-weight: 500; }
+.hljs-string, .hljs-attr, .hljs-attribute { color: #B7F3F5; }
+.hljs-number, .hljs-literal, .hljs-variable { color: #93C5FD; }
+.hljs-title, .hljs-function, .hljs-class { color: #7DD3FC; font-weight: 500; }
+.hljs-comment { color: #64748B; font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

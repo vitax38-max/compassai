@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and workspace preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "theme": { "type": "string", "enum": ["light", "dark"], "maxLength": 10 },
+        "language": { "type": "string", "enum": ["es", "en"], "maxLength": 5 },
+        "preferredModel": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "theme", "language", "preferredModel", "createdAt", "updatedAt"]
+    },
+    "ChatConversation": {
+      "title": "ChatConversation",
+      "description": "A multi-turn Gemini AI conversation thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "model": { "type": "string", "maxLength": 80 },
+        "lastMessagePreview": { "type": "string", "maxLength": 300 },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "model", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside a chat conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "model"], "maxLength": 10 },
+        "text": { "type": "string", "maxLength": 65000 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentPreview": { "type": "string", "maxLength": 120000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "chatId", "role", "text", "createdAt"]
+    },
+    "CodeSnippet": {
+      "title": "CodeSnippet",
+      "description": "A generated or refined code snippet from Code Studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "language": { "type": "string", "maxLength": 40 },
+        "code": { "type": "string", "maxLength": 200000 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "model": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "prompt", "language", "code", "model", "createdAt", "updatedAt"]
+    },
+    "GeneratedImage": {
+      "title": "GeneratedImage",
+      "description": "Metadata and compact preview thumbnail for an image generated in Image Studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "style": { "type": "string", "maxLength": 60 },
+        "aspectRatio": { "type": "string", "maxLength": 16 },
+        "model": { "type": "string", "maxLength": 80 },
+        "thumbnailDataUrl": { "type": "string", "maxLength": 150000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "prompt", "style", "aspectRatio", "model", "thumbnailDataUrl", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "An application project created via App Builder or Project Manager.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "projectType": {
+          "type": "string",
+          "enum": ["web-app", "website", "web-game", "android-compose", "tool", "interactive-ui"],
+          "maxLength": 32
+        },
+        "entryFile": { "type": "string", "maxLength": 200 },
+        "fileCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "projectType", "entryFile", "fileCount", "createdAt", "updatedAt"]
+    },
+    "ProjectFile": {
+      "title": "ProjectFile",
+      "description": "A source file belonging to a Project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "path": { "type": "string", "maxLength": 240 },
+        "language": { "type": "string", "maxLength": 40 },
+        "content": { "type": "string", "maxLength": 250000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "path", "language", "content", "updatedAt"]
+    },
+    "ProjectHistory": {
+      "title": "ProjectHistory",
+      "description": "A modification log entry for a Project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "maxLength": 300 },
+        "instruction": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "summary", "instruction", "createdAt"]
+    },
+    "DownloadedAsset": {
+      "title": "DownloadedAsset",
+      "description": "Record of a file or project exported/downloaded by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["code", "project", "image"], "maxLength": 20 },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "fileName", "category", "sourceId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and workspace preferences keyed by Firebase Auth UID."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatConversation" },
+      "description": "Owner-scoped chat threads."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside an owner-scoped chat thread."
+    },
+    "/codeSnippets/{snippetId}": {
+      "schema": { "$ref": "#/entities/CodeSnippet" },
+      "description": "Saved code snippets created in Code Studio."
+    },
+    "/generatedImages/{imageId}": {
+      "schema": { "$ref": "#/entities/GeneratedImage" },
+      "description": "Generated image metadata and thumbnails from Image Studio."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Owner-scoped applications generated in App Builder or managed in Project Manager."
+    },
+    "/projects/{projectId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/ProjectFile" },
+      "description": "Files belonging to a specific project."
+    },
+    "/projects/{projectId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/ProjectHistory" },
+      "description": "Modification history records for a specific project."
+    },
+    "/downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/DownloadedAsset" },
+      "description": "User download history tracked in Library."
+    }
+  }
+}

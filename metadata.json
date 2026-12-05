@@ -1,0 +1,6 @@
+{
+  "name": "Compass AI",
+  "description": "Your ideas, your direction. AI creative studio for chat, code generation, image creation, and full web & native Android app building.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
