@@ -51415,17 +51415,18 @@ async function startServer() {
       collectSourceIntoZip(zip, __dirname);
       zip.file(
         "README-LOCAL.md",
-        `# Compass AI \u2014 Full Source & Netlify Export
+        `# Compass AI \u2014 GitHub Pages & Local Export
+
+## GitHub Pages Deployment
+1. Push your repository to GitHub.
+2. Go to your GitHub Repository Settings > Pages.
+3. Under Build and deployment, set Source to **GitHub Actions**.
+4. The included workflow (\`.github/workflows/deploy.yml\`) will automatically build and publish your app on every push to \`main\`.
 
 ## Local Development
 1. Install dependencies: \`npm install\`
 2. Copy \`.env.example\` to \`.env\` and add your free \`GEMINI_API_KEY\`.
-3. Start locally: \`npm run dev\` (opens on http://localhost:3000)
-
-## Netlify Deployment
-1. Unzip this package or push to GitHub.
-2. Import into Netlify (netlify.toml is pre-configured with build command and publish directory).
-3. Add GEMINI_API_KEY in Netlify Site Settings > Environment variables.
+3. Start locally: \`npm run dev\`
 `
       );
       const buffer = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 6 } });
